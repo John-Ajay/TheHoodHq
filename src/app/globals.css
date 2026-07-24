@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-void: #08080B;
+  --color-surface: #121118;
+  --color-surface-2: #1A1922;
+  --color-surface-3: #232230;
+  --color-border-glass: rgba(255, 255, 255, 0.08);
+  --color-border-glass-strong: rgba(255, 255, 255, 0.14);
+
+  --color-banana: #F5B942;
+  --color-banana-dim: #C9942F;
+  --color-violet: #7C5CFF;
+  --color-violet-dim: #6247CC;
+  --color-mint: #3DDC97;
+  --color-rose: #FF5C7A;
+  --color-sky: #4FC3F7;
+
+  --color-text-primary: #F3F2F7;
+  --color-text-muted: #9291A0;
+  --color-text-faint: #56546A;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
+  --animate-scan: scan 3s linear infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-border-glass);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-void);
+  color: var(--color-text-primary);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 15% -10%, rgba(124, 92, 255, 0.16), transparent),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(245, 185, 66, 0.10), transparent),
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+}
+
+::selection {
+  background: var(--color-banana);
+  color: #0A0A0E;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-surface-3); border-radius: 8px; border: 2px solid var(--color-void); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-violet-dim); }
+
+.glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-glass);
+}
+
+.pixel-frame {
+  position: relative;
+}
+.pixel-frame::before,
+.pixel-frame::after,
+.pixel-frame > .pf-tr,
+.pixel-frame > .pf-br {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--pf-color, var(--color-banana));
+  opacity: 0.9;
+  transition: all 0.25s ease;
+}
+.pixel-frame::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.pixel-frame::after { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+.pixel-frame > .pf-tr { top: -1px; right: -1px; border-top: 2px solid; border-right: 2px solid; }
+.pixel-frame > .pf-br { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.text-gradient-banana {
+  background: linear-gradient(120deg, #F5B942, #FFD98A 45%, #F5B942);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(120deg, #A78BFF, #7C5CFF 60%, #4FC3F7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
